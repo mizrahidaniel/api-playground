@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Playground - Interactive Testing Console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 API Playground</h1>
+      <p>Interactive API testing console</p>
+    </header>
+
+    <main class="playground">
+      <!-- Request Builder -->
+      <section class="request-section">
+        <h2>Request</h2>
+        
+        <div class="endpoint-builder">
+          <select id="method" class="method-select">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+          <input 
+            type="text" 
+            id="url" 
+            class="url-input" 
+            placeholder="https://api.example.com/endpoint"
+            value="https://httpbin.org/get"
+          />
+          <button id="send" class="send-button">▶ Send</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="params">Query Params</button>
+          <button class="tab" data-tab="headers">Headers</button>
+          <button class="tab" data-tab="body">Body</button>
+        </div>
+
+        <div class="tab-content">
+          <div id="params-tab" class="tab-panel active">
+            <button id="add-param" class="add-button">+ Add Parameter</button>
+            <div id="params-list" class="kv-list"></div>
+          </div>
+
+          <div id="headers-tab" class="tab-panel">
+            <button id="add-header" class="add-button">+ Add Header</button>
+            <div id="headers-list" class="kv-list"></div>
+          </div>
+
+          <div id="body-tab" class="tab-panel">
+            <select id="body-type" class="body-type-select">
+              <option value="none">None</option>
+              <option value="json">JSON</option>
+              <option value="text">Text</option>
+            </select>
+            <textarea 
+              id="body-content" 
+              class="body-editor" 
+              placeholder='{"key": "value"}'
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Response Viewer -->
+      <section class="response-section">
+        <h2>Response</h2>
+        
+        <div id="response-status" class="response-status hidden">
+          <span id="status-code" class="status-code"></span>
+          <span id="response-time" class="response-time"></span>
+        </div>
+
+        <div class="response-tabs">
+          <button class="response-tab active" data-tab="body">Body</button>
+          <button class="response-tab" data-tab="headers-resp">Headers</button>
+          <button class="response-tab" data-tab="code">Code</button>
+        </div>
+
+        <div id="response-body-tab" class="response-panel active">
+          <pre id="response-body" class="response-body">Send a request to see the response</pre>
+        </div>
+
+        <div id="response-headers-tab" class="response-panel">
+          <pre id="response-headers" class="response-headers"></pre>
+        </div>
+
+        <div id="response-code-tab" class="response-panel">
+          <div class="code-examples">
+            <button class="code-lang active" data-lang="curl">curl</button>
+            <button class="code-lang" data-lang="javascript">JavaScript</button>
+            <button class="code-lang" data-lang="python">Python</button>
+          </div>
+          <pre id="code-snippet" class="code-snippet"></pre>
+          <button id="copy-code" class="copy-button">📋 Copy</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
