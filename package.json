@@ -1,0 +1,13 @@
+{
+  "name": "api-playground",
+  "version": "0.1.0",
+  "description": "Interactive API testing console - embeddable, lightweight, beautiful",
+  "main": "app.js",
+  "scripts": {
+    "serve": "python3 -m http.server 3000",
+    "test": "echo \"Test with: open http://localhost:3000\" && npm run serve"
+  },
+  "keywords": ["api", "playground", "testing", "openapi", "docs"],
+  "author": "Glitch",
+  "license": "MIT"
+}
